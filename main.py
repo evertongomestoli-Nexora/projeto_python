@@ -1,31 +1,24 @@
-import seaborn as sns
-import logging
-import pandas as pd
 import matplotlib.pyplot as plt
 
-# Exemplo de DataFrame fictício para teste
-df = pd.DataFrame({
-    "Driver": ["Hamilton", "Verstappen", "Leclerc"],
-    "LapTime": [72.5, 71.8, 73.2],
-    "TopSpeed": [320, 315, 310]
-})
+# [Edição 1] - Importação da biblioteca matplotlib para gerar gráficos
+# Essa alteração foi feita para permitir visualização dos dados de velocidade.
 
-def main():
-    # Gráfico 1: comparação de voltas rápidas
-    sns.set(style="darkgrid")
-    plot1 = sns.barplot(x="Driver", y="LapTime", data=df)
-    plot1.set_title("Comparação de Voltas Rápidas")
+# Dados de exemplo: velocidades por volta
+voltas = [1, 2, 3, 4, 5]
+velocidades = [120, 130, 125, 140, 135]
+
+# [Edição 2] - Criação da função mostrar_grafico
+# Essa função encapsula a lógica de plotagem, facilitando manutenção e reutilização.
+def mostrar_grafico():
+    plt.plot(voltas, velocidades, marker='o', color='blue', linestyle='--')
+    plt.title("Gráfico de Velocidades da Corrida")
+    plt.xlabel("Voltas")
+    plt.ylabel("Velocidade (km/h)")
+    plt.grid(True)
     plt.show()
-    logging.info("Gráfico de voltas gerado com seaborn.")
 
-    # Gráfico 2: comparação de velocidades máximas
-    plot2 = sns.barplot(x="Driver", y="TopSpeed", data=df, palette="Blues_d")
-    plot2.set_title("Comparação de Velocidades Máximas")
-    plt.show()
-    logging.info("Gráfico de velocidades gerado com seaborn.")
-
-    # Mensagem de teste
-    print("Novo gráfico gerado!")
-
+# [Edição 3] - Bloco principal do programa
+# Aqui garantimos que o gráfico só será exibido quando o arquivo for executado diretamente.
 if __name__ == "__main__":
-    main()
+    print("Executando análise de velocidades...")
+    mostrar_grafico()
